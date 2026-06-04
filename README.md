@@ -1,125 +1,25 @@
-# Parallel Matrix Multiplication
-
-## Project Overview
-
-This project compares sequential and parallel matrix multiplication using Python multiprocessing.
-
-The purpose of this project is to evaluate the performance improvement achieved through parallel computing techniques on multi-core processors.
-
-Course:
-IFB206 - Parallel Computing
-
-Institution:
-Institut Teknologi Nasional (ITENAS)
-
-Semester:
-Genap 2025/2026
-
----
-
-## Objectives
-
-- Implement sequential matrix multiplication
-- Implement parallel matrix multiplication
-- Measure execution time
-- Calculate speedup
-- Analyze performance differences
-
----
-
-## Project Structure
-
-```text
-parallel-matrix-multiplication/
-│
-├── src/
-│   ├── sequential.py
-│   ├── parallel.py
-│   └── benchmark.py
-│
-├── docs/
-├── images/
-├── README.md
-└── requirements.txt
-```
-
----
-
-## Technologies
-
-- Python 3
-- Multiprocessing
-- VS Code
-
----
-
-## Sequential Algorithm
-
-The sequential version performs matrix multiplication using three nested loops.
-
-Pseudo code:
-
-```text
-for i
-    for j
-        for k
-            result[i][j] += A[i][k] * B[k][j]
-```
-
----
-
-## Parallel Algorithm
-
-The parallel version distributes matrix rows across multiple CPU cores using Python multiprocessing.
-
-Each process calculates one or more rows of the resulting matrix.
-
----
-
-## Performance Metrics
-
-Performance is evaluated using:
-
-### Execution Time
-
-Measured in seconds.
-
-### Speedup
-
-Formula:
-
-Speedup = Sequential Time / Parallel Time
-
----
-
 ## Experimental Results
 
-Results will be updated after benchmark execution.
+Benchmark tests were executed on several matrix sizes to compare sequential and parallel matrix multiplication performance.
+
+### Benchmark Result
+
+![Benchmark Result](images/benchmark-result.png)
+
+### Result Table
 
 | Matrix Size | Sequential (s) | Parallel (s) | Speedup |
-|------------|---------------|-------------|---------|
-| 100x100 | - | - | - |
-| 200x200 | - | - | - |
-| 300x300 | - | - | - |
-| 400x400 | - | - | - |
-| 500x500 | - | - | - |
+|------------|---------------|--------------|---------|
+| 100x100 | 0.5510 | 0.7257 | 0.76x |
+| 200x200 | 4.2545 | 1.5522 | 2.74x |
+| 300x300 | 14.3311 | 2.5530 | 5.61x |
+| 400x400 | 108.0146 | 8.9223 | 12.11x |
+| 500x500 | 71.6625 | 11.9441 | 6.00x |
 
----
+### Analysis
 
-## Conclusion
-
-Parallel computing can significantly reduce execution time for computationally intensive tasks such as matrix multiplication.
-
-However, for smaller workloads, multiprocessing overhead may reduce performance benefits.
-
-As matrix size increases, parallel execution generally becomes more efficient.
-
----
-
-## Author
-
-Parallel Computing Project
-
-Informatics Study Program
-
-Institut Teknologi Nasional Bandung
+- For small matrices (100x100), parallel execution is slower due to multiprocessing overhead.
+- Starting from 200x200 matrices, parallel execution becomes significantly faster than sequential execution.
+- The best performance improvement was achieved at matrix size 400x400 with a speedup of 12.11x.
+- Results demonstrate that multiprocessing is more effective for computationally intensive workloads.
+- As matrix size increases, the benefit of parallel processing becomes more apparent.
